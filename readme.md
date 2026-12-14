@@ -1,10 +1,18 @@
 # Specification Curve Analysis in R
 
-## Specification curves built with an AI assistant
+## Specification Curves in Empirical Finance
 
-This repository contains the code for *Specification Curves in Empirical Finance: A Practical Guide for AI-Assisted Research* (the manuscript itself is not distributed here). It is designed so that an AI coding assistant (Claude Code, Codex, Cursor, Copilot, ...) writes most of the code while the researcher makes the design decisions and the software enforces the rules that make the result trustworthy.
+Start with a robustness table. Each column becomes a point on a graph, ordered by the estimate and aligned with the features of that specification. The two examples use monthly portfolio returns and a state panel of bank deregulation and income inequality.
 
-**Start here:** [`docs/ai-guide.md`](docs/ai-guide.md) is a runbook for researchers and their assistants, with ready-to-paste prompts in [`docs/prompts/`](docs/prompts/) and a drop-in instructions file in [`docs/templates/agent-instructions.md`](docs/templates/agent-instructions.md).
+With the validated application runs in place, rebuild just the two main figures with the following command.
+
+```sh
+Rscript paper/figures/make_figures.R WORK_DIR/estimates WORK_DIR/figures --letter-only
+```
+
+Figure 1 follows the original columns through the ordering of ten portfolio returns. Figure 2 shows 36 log Gini regressions with state and year effects and pointwise confidence intervals. The full specifications, other periods and alternative outcomes remain in the application results. The R plots reproduce the displays using the saved estimates. Typesetting in the manuscript can differ.
+
+The [AI guide](docs/ai-guide.md) and [prompt templates](docs/prompts/) cover preparation, validation, estimation and interpretation. The repository distributes code and documentation only.
 
 ### How it works
 
@@ -42,8 +50,11 @@ Rscript paper/figures/make_explorer.R APPENDIX.html MANIFEST.json RUN_DIR  # sea
 
 ### The paper's applications
 
+- [`paper/applications/cz_am`](paper/applications/cz_am/): the Fama and French (1992) assets-to-market characteristic using Chen and Zimmermann's open-source portfolios (20 specifications).
 - [`paper/applications/bll2010`](paper/applications/bll2010/): Beck, Levine and Levkov (2010), bank branch deregulation and income inequality (324 specifications).
-- [`paper/applications/cz_am`](paper/applications/cz_am/): the Fama and French (1992) assets-to-market anomaly using Chen and Zimmermann's open-source portfolios (20 specifications).
+
+Additional illustrations in the Supplementary Material:
+
 - [`paper/applications/cz_bliq`](paper/applications/cz_bliq/): the Pastor and Stambaugh (2003) liquidity beta, whose original construction is value-weighted (18 specifications).
 - [`paper/applications/btmr2021`](paper/applications/btmr2021/): Bednarek, te Kaat, Ma and Rebucci (2021), whose authors call their Table 3 columns 7-8 the most conservative specifications (240 specifications).
 

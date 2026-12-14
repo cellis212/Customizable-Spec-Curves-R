@@ -7,7 +7,9 @@
 # application in paper/config/applications.json.
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 2L) stop("Usage: make_figures.R ESTIMATES_DIR OUTPUT_DIR")
+letter_only <- length(args) == 3L && identical(args[3L], "--letter-only")
+if (!letter_only && length(args) != 2L)
+  stop("Usage: make_figures.R ESTIMATES_DIR OUTPUT_DIR [--letter-only]")
 script <- sub("^--file=", "", commandArgs()[grepl("^--file=", commandArgs())][1L])
 root <- normalizePath(file.path(dirname(script), "../.."), mustWork = TRUE)
 if (dir.exists(file.path(root, "renv/library")) && requireNamespace("renv", quietly = TRUE))
@@ -235,12 +237,17 @@ out <- args[2L]
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 bll <- load_application("bll2010")
 cz <- load_application("cz_am")
+source(file.path(root, "paper/figures/reading_curves.R"))
+draw_letter <- function(run, example, name) {
+  f <- reading_figure(run$results, example)
+  save_figure(f$plot, file.path(out, name), f$width, f$height)
+}
+draw_letter(cz, "portfolios", "Figure_1")
+draw_letter(bll, "banks", "Figure_2")
+if (letter_only) quit(save = "no", status = 0L)
+
 bliq <- load_application("cz_bliq")
 btmr <- load_application("btmr2021")
-# Sized to the elsarticle text block (about 5.3 inches) so fonts print at their nominal size.
-publication_curve(bll, "Log Gini", file.path(out, "Figure_1"), width = 5.4, height = 5.6, heights = c(1.25, 1.4))
-publication_curve(cz, unique(cz$results$panel), file.path(out, "Figure_2"), width = 5.4, height = 5.2,
-                  heights = c(1.1, 1.2), wrap = 16)
 publication_curve(bliq, unique(bliq$results$panel), file.path(out, "Figure_3"), width = 5.4, height = 5.0,
                   heights = c(1.1, 1.1), wrap = 16)
 publication_curve(btmr, "All specifications", file.path(out, "Figure_4"), width = 5.4, height = 5.8,
