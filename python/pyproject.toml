@@ -3,7 +3,8 @@ name = "speccurve"
 version = "0.1.0"
 description = "Python port of the reference specification-curve workflow for empirical finance"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "pyfixest>=0.60", "matplotlib>=3.8"]
+# The fixed-effects and IV engines use fitted-model attributes from the verified 0.60.0 release.
+dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "pyfixest==0.60.0", "matplotlib>=3.8"]
 
 [build-system]
 requires = ["setuptools>=68"]
